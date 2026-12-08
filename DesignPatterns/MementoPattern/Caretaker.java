@@ -2,11 +2,9 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 public class Caretaker {
-
     private final Deque<Memento> undoStack = new ArrayDeque<>();
     private final Deque<Memento> redoStack = new ArrayDeque<>();
 
-    /** Save the state from before a change. A new edit discards redo history. */
     public void saveState(Memento memento) {
         undoStack.push(memento);
         redoStack.clear();
@@ -17,7 +15,6 @@ public class Caretaker {
             System.out.println("Nothing to undo.");
             return;
         }
-
         redoStack.push(canvas.saveState());
         canvas.restoreState(undoStack.pop());
         canvas.display();
@@ -28,7 +25,6 @@ public class Caretaker {
             System.out.println("Nothing to redo.");
             return;
         }
-
         undoStack.push(canvas.saveState());
         canvas.restoreState(redoStack.pop());
         canvas.display();

@@ -3,7 +3,6 @@ import java.util.List;
 
 public class WeatherStation implements Subject {
     private final List<Observer> observers = new ArrayList<>();
-
     private float temperature;
     private float humidity;
     private float pressure;
@@ -20,7 +19,7 @@ public class WeatherStation implements Subject {
 
     @Override
     public void notifyObservers() {
-        for (Observer observer : observers) {
+        for (Observer observer : List.copyOf(observers)) {
             observer.update(temperature, humidity, pressure);
         }
     }

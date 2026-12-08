@@ -2,7 +2,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Canvas {
-
     private List<Shape> shapes = new ArrayList<>();
 
     public void addShape(Shape shape) {

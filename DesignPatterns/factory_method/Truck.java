@@ -1,4 +1,4 @@
-﻿public class Truck implements Vehicle {
+public class Truck implements Vehicle {
     @Override
     public String getName() {
         return "Truck";

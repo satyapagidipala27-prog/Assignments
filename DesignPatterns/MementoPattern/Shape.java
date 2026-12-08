@@ -1,5 +1,4 @@
 public final class Shape {
-
     private final String name;
 
     public Shape(String name) {

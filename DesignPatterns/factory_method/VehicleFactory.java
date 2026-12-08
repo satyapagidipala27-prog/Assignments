@@ -1,10 +1,11 @@
-﻿public class VehicleFactory {
+import java.util.Locale;
+
+public class VehicleFactory {
     public static Vehicle createVehicle(String vehicleType) {
         if (vehicleType == null) {
             throw new IllegalArgumentException("Vehicle type cannot be null");
         }
-
-        switch (vehicleType.trim().toUpperCase()) {
+        switch (vehicleType.trim().toUpperCase(Locale.ROOT)) {
             case "CAR":
                 return new Car();
             case "BIKE":

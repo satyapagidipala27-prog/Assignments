@@ -5,12 +5,10 @@ public class Logger {
     }
 
     public static Logger getInstance() {
-
         return instance;
     }
 
     public void info(String message) {
-
         log("INFO", message);
     }
 
@@ -19,7 +17,6 @@ public class Logger {
     }
 
     public void error(String message) {
-
         log("ERROR", message);
     }
 

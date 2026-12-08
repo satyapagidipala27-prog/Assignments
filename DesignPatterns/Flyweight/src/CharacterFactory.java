@@ -2,7 +2,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class CharacterFactory {
-
     private final Map<java.lang.Character, ConcreteCharacter> characterMap;
 
     public CharacterFactory() {
@@ -10,15 +9,7 @@ public class CharacterFactory {
     }
 
     public ConcreteCharacter getCharacter(char symbol) {
-
-        if (characterMap.containsKey(symbol)) {
-            return characterMap.get(symbol);
-        }
-
-        ConcreteCharacter character = new ConcreteCharacter(symbol);
-        characterMap.put(symbol, character);
-
-        return character;
+        return characterMap.computeIfAbsent(symbol, ConcreteCharacter::new);
     }
 
     public int getObjectCount() {

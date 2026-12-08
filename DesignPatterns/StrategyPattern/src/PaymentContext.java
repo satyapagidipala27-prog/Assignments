@@ -10,7 +10,6 @@ public class PaymentContext {
             System.out.println("Please select a payment method");
             return;
         }
-
         paymentStrategy.pay(amount);
     }
 }

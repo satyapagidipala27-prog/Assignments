@@ -1,11 +1,12 @@
-public class TypeCommand implements Command {
+import java.util.Objects;
 
-    private Document document;
-    private String text;
+public class TypeCommand implements Command {
+    private final Document document;
+    private final String text;
 
     public TypeCommand(Document document, String text) {
-        this.document = document;
-        this.text = text;
+        this.document = Objects.requireNonNull(document, "document");
+        this.text = Objects.requireNonNull(text, "text");
     }
 
     @Override

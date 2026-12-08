@@ -1,4 +1,3 @@
-/** Concrete implementor for Windows. */
 public class WindowsDevice implements Device {
     @Override
     public void playAudio(String fileName) {

@@ -1,4 +1,4 @@
-﻿public class Main {
+public class Main {
     public static void main(String[] args) {
         printVehicleDetails(VehicleFactory.createVehicle("CAR"));
         printVehicleDetails(VehicleFactory.createVehicle("BIKE"));

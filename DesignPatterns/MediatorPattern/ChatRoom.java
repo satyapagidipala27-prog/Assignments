@@ -2,7 +2,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ChatRoom implements ChatMediator {
-
     private final List<User> users = new ArrayList<>();
 
     @Override

@@ -1,5 +1,4 @@
 public class JSONProcessor extends DataProcessor {
-
     @Override
     protected void readFile() {
         System.out.println("Reading JSON file...");

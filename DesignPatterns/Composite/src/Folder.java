@@ -1,9 +1,7 @@
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class Folder implements FileSystemComponent {
-
     private String name;
     private List<FileSystemComponent> children;
 
@@ -19,7 +17,6 @@ public class Folder implements FileSystemComponent {
     @Override
     public void display() {
         System.out.println("Folder: " + name);
-
         for (FileSystemComponent child : children) {
             child.display();
         }
@@ -28,11 +25,9 @@ public class Folder implements FileSystemComponent {
     @Override
     public int countFiles() {
         int total = 0;
-
         for (FileSystemComponent child : children) {
             total += child.countFiles();
         }
-
         return total;
     }
 }

@@ -1,4 +1,3 @@
-/** Abstraction that connects a media type to a playback device. */
 public abstract class MediaFile {
     protected final Device device;
     protected final String fileName;

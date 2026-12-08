@@ -13,7 +13,6 @@ public class NonTerminalExpression implements AbstractExpression {
     public int interpret() {
         int leftValue = left.interpret();
         int rightValue = right.interpret();
-
         switch (operator) {
             case '+':
                 return leftValue + rightValue;

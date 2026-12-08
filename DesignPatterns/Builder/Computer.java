@@ -1,4 +1,4 @@
-﻿public class Computer {
+public class Computer {
     private final String cpu;
     private final String ram;
     private final String storage;

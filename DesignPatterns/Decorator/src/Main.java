@@ -1,13 +1,10 @@
-
 interface Coffee {
-
     double getCost();
 
     String getDescription();
 }
 
 class SimpleCoffee implements Coffee {
-
     @Override
     public double getCost() {
         return 50.0;
@@ -20,7 +17,6 @@ class SimpleCoffee implements Coffee {
 }
 
 abstract class CoffeeDecorator implements Coffee {
-
     protected Coffee coffee;
 
     public CoffeeDecorator(Coffee coffee) {
@@ -29,7 +25,6 @@ abstract class CoffeeDecorator implements Coffee {
 }
 
 class MilkDecorator extends CoffeeDecorator {
-
     public MilkDecorator(Coffee coffee) {
         super(coffee);
     }
@@ -46,7 +41,6 @@ class MilkDecorator extends CoffeeDecorator {
 }
 
 class SugarDecorator extends CoffeeDecorator {
-
     public SugarDecorator(Coffee coffee) {
         super(coffee);
     }
@@ -63,7 +57,6 @@ class SugarDecorator extends CoffeeDecorator {
 }
 
 class CaramelDecorator extends CoffeeDecorator {
-
     public CaramelDecorator(Coffee coffee) {
         super(coffee);
     }
@@ -80,18 +73,13 @@ class CaramelDecorator extends CoffeeDecorator {
 }
 
 public class Main {
-
     public static void main(String[] args) {
-
         Coffee coffee = new SimpleCoffee();
-
         System.out.println(coffee.getDescription());
         System.out.println("Cost: Rs." + coffee.getCost());
-
         coffee = new MilkDecorator(coffee);
         coffee = new SugarDecorator(coffee);
         coffee = new CaramelDecorator(coffee);
-
         System.out.println("\nFinal Order:");
         System.out.println(coffee.getDescription());
         System.out.println("Total Cost: Rs." + coffee.getCost());

@@ -6,7 +6,6 @@ public class StatisticsDisplay implements Observer {
     public void update(float temperature, float humidity, float pressure) {
         totalTemperature += temperature;
         count++;
-
         System.out.println("Statistics Display:");
         System.out.println("Average Temperature: " + (totalTemperature / count));
         System.out.println("-------------------");

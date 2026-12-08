@@ -1,6 +1,4 @@
-
 public class File implements FileSystemComponent {
-
     private String name;
 
     public File(String name) {

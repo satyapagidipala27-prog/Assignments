@@ -1,5 +1,4 @@
 public class ChatUser implements User {
-
     private final String name;
     private final ChatMediator mediator;
 

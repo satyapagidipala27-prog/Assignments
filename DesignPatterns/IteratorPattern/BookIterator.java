@@ -1,6 +1,7 @@
-public class BookIterator {
+import java.util.NoSuchElementException;
 
-    private BookCollection collection;
+public class BookIterator {
+    private final BookCollection collection;
     private int index;
 
     public BookIterator(BookCollection collection) {
@@ -8,18 +9,14 @@ public class BookIterator {
         this.index = 0;
     }
 
-    // Checks whether another book exists
     public boolean hasNext() {
         return index < collection.getSize();
     }
 
-    // Returns the next book
     public Book next() {
-
         if (hasNext()) {
             return collection.getBook(index++);
         }
-
-        return null;
+        throw new NoSuchElementException("No more books in the collection");
     }
 }

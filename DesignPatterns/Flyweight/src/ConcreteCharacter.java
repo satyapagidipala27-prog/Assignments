@@ -1,5 +1,4 @@
 public class ConcreteCharacter implements Character {
-
     private final char symbol;
 
     public ConcreteCharacter(char symbol) {

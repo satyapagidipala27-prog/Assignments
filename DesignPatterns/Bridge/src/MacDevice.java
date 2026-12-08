@@ -1,4 +1,3 @@
-/** Concrete implementor for macOS. */
 public class MacDevice implements Device {
     @Override
     public void playAudio(String fileName) {

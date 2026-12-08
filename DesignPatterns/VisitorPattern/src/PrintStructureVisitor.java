@@ -1,5 +1,4 @@
 public class PrintStructureVisitor implements FileSystemVisitor {
-
     @Override
     public void visit(File file) {
         System.out.println("File: " + file.getName());

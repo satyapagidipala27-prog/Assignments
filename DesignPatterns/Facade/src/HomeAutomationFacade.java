@@ -1,7 +1,7 @@
 public class HomeAutomationFacade {
-    private Lighting lighting;
-    private Heating heating;
-    private Security security;
+    private final Lighting lighting;
+    private final Heating heating;
+    private final Security security;
 
     public HomeAutomationFacade() {
         lighting = new Lighting();
