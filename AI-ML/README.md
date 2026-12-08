@@ -1,6 +1,6 @@
-# AI/ML Assignments — 6-Week Practical Track
+# AI/ML Assignments
 
-This directory contains six weekly Python assignments covering Python foundations, data analysis, supervised learning, model evaluation, and unsupervised learning.
+This directory contains weekly Python assignments covering Python foundations, data analysis, supervised learning, model evaluation, unsupervised learning, deployment, and a final retail sales prediction project.
 
 ## Weekly assignments
 
@@ -12,6 +12,7 @@ This directory contains six weekly Python assignments covering Python foundation
 | 04 | Machine Learning Workflow | Customer Churn Prediction |
 | 05 | Model Evaluation and Improvement | Churn Model Cross-Validation, Hyperparameter Tuning and Threshold Optimization |
 | 06 | Unsupervised Learning | Customer Segmentation and Anomaly Detection using RFM, K-Means, PCA and Isolation Forest |
+| 12 | Retail Sales Prediction | Random Forest regression model and FastAPI prediction API |
 
 ## Files
 
@@ -21,6 +22,7 @@ This directory contains six weekly Python assignments covering Python foundation
 - `week04.py`
 - `week05.py`
 - `week06.py`
+- `retail-sales-prediction/`
 
 ## Datasets
 
