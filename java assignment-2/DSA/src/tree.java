@@ -1,4 +1,4 @@
-﻿public class tree {
+public class tree {
     static class Node {
         int value;
         Node left;
