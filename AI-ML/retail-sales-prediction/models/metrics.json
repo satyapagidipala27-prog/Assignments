@@ -1,7 +1,16 @@
 {
-  "mae": 203.10702802746704,
-  "rmse": 630.2891654172371,
-  "r2": 0.23899950064862951,
+  "mae": 13.233549779303596,
+  "rmse": 116.75256560776758,
+  "r2": 0.9738881210363021,
   "training_rows": 8155,
-  "test_rows": 2039
+  "test_rows": 2039,
+  "known_product_coverage": 0.980872976949485,
+  "validation_method": "Random 80/20 row split; repeated products may be in both sets.",
+  "unseen_product_validation": {
+    "mae": 162.9638295600593,
+    "rmse": 642.2262628941439,
+    "r2": 0.2897680618536753,
+    "known_product_coverage": 0.0,
+    "validation_method": "20% of product IDs held out from training."
+  }
 }

@@ -5,19 +5,18 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from app.predictor import ProductUnitPriceRegressor
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = ROOT / "models" / "sales_model.joblib"
 
 
 class SalesPredictionInput(BaseModel):
-    segment: str = Field(..., description="Customer segment")
-    region: str = Field(..., description="Sales region")
-    category: str = Field(..., description="Product category")
+    product_id: str = Field(..., min_length=1, description="Product ID from the dataset")
     sub_category: str = Field(..., description="Product sub-category")
-    ship_mode: str = Field(..., description="Shipping mode")
     quantity: int = Field(..., ge=1, description="Number of units")
-    discount: float = Field(..., ge=0, le=1, description="Discount between 0 and 1")
+    discount: float = Field(..., ge=0, lt=1, description="Discount between 0 and 1")
 
 
 class SalesPredictionOutput(BaseModel):
@@ -43,7 +42,7 @@ def predict(input_data: SalesPredictionInput) -> SalesPredictionOutput:
             detail="Model not found. Run 'python train_model.py' first.",
         )
 
-    model = joblib.load(MODEL_PATH)
+    model: ProductUnitPriceRegressor = joblib.load(MODEL_PATH)
     order = pd.DataFrame([input_data.model_dump()])
     predicted_sales = float(model.predict(order)[0])
-    return SalesPredictionOutput(predicted_sales=max(0.0, predicted_sales))
+    return SalesPredictionOutput(predicted_sales=predicted_sales)

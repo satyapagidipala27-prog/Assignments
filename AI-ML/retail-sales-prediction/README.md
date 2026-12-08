@@ -20,7 +20,7 @@ The objective of this project is to develop a machine learning model that predic
 
 ## Dataset
 
-Place `Sample_Superstore.csv` in `data/`. The project uses `Sales` as the target and excludes `Profit` and identifiers to avoid target leakage.
+Place `Sample_Superstore.csv` in `data/`. The model predicts `Sales`. The earlier model used only broad order characteristics and could not distinguish the unit prices of individual products. The improved model learns product unit prices from the training split, then applies quantity and discount. `Profit` and row/order identifiers are not used.
 
 ## Project Structure
 
@@ -30,7 +30,8 @@ retail-sales-prediction/
 |   `-- Sample_Superstore.csv
 |-- models/
 |-- app/
-|   `-- main.py
+|   |-- main.py
+|   `-- predictor.py
 |-- notebooks/
 |   `-- retail_sales_prediction.ipynb
 |-- train_model.py
@@ -58,8 +59,10 @@ jupyter notebook notebooks/retail_sales_prediction.ipynb
 
 The script creates:
 
-- `models/sales_model.joblib` - preprocessing and regression pipeline
-- `models/metrics.json` - MAE, RMSE and R2 scores
+- `models/sales_model.joblib` - fitted product unit-price predictor
+- `models/metrics.json` - MAE, RMSE, R2, and known-product coverage
+
+Using the checked-in dataset and the fixed random 80/20 row split (random state 42), the product-aware model achieved **R2 0.974**, **MAE $13.23**, and **RMSE $116.75**, with **98.1%** of test rows for product IDs seen during training. This estimates performance on a mostly known catalog; it is not an unseen-product score. When entire product IDs were held out, R2 was **0.290**. New-product predictions use a sub-category fallback, which is less accurate. See both results in `models/metrics.json`.
 
 ## Run the Prediction API
 
@@ -73,12 +76,11 @@ Open `http://127.0.0.1:8000/docs` for the interactive API documentation.
 
 ```json
 {
-  "segment": "Consumer",
-  "region": "Central",
-  "category": "Office Supplies",
+  "product_id": "OFF-PA-10000174",
   "sub_category": "Paper",
-  "ship_mode": "Standard Class",
   "quantity": 2,
   "discount": 0.2
 }
 ```
+
+Use the product ID from the dataset. For unseen product IDs, the model falls back to the training median for the product sub-category, then to the overall training median unit price.
