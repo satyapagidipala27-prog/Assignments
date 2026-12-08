@@ -129,7 +129,7 @@ def main() -> None:
     final_model = build_model()
     final_model.fit(X, y)
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(final_model, MODEL_PATH)
+    joblib.dump(final_model, MODEL_PATH, compress=3)
     METRICS_PATH.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
 
     print(f"Saved model to {MODEL_PATH}")
