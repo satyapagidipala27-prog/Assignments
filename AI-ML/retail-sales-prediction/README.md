@@ -20,7 +20,7 @@ The objective of this project is to develop a machine learning model that predic
 
 ## Dataset
 
-Place `Sample_Superstore.csv` in `data/`. The model predicts `Sales`. The earlier model used only broad order characteristics and could not distinguish the unit prices of individual products. The improved model learns product unit prices from the training split, then applies quantity and discount. `Profit` and row/order identifiers are not used.
+Place `Sample_Superstore.csv` in `data/`. The model predicts `Sales` from order, product, quantity, discount, and date features. It does not use `Profit`, transaction identifiers, or values derived from `Sales`. Product ID and name help for familiar products; unseen categories are ignored by the encoder.
 
 ## Project Structure
 
@@ -59,10 +59,10 @@ jupyter notebook notebooks/retail_sales_prediction.ipynb
 
 The script creates:
 
-- `models/sales_model.joblib` - fitted product unit-price predictor
-- `models/metrics.json` - MAE, RMSE, R2, and known-product coverage
+- `models/sales_model.joblib` - fitted Random Forest pipeline
+- `models/metrics.json` - random, unseen-product, and future-date MAE/RMSE/R2
 
-Using the checked-in dataset and the fixed random 80/20 row split (random state 42), the product-aware model achieved **R2 0.974**, **MAE $13.23**, and **RMSE $116.75**, with **98.1%** of test rows for product IDs seen during training. This estimates performance on a mostly known catalog; it is not an unseen-product score. When entire product IDs were held out, R2 was **0.290**. New-product predictions use a sub-category fallback, which is less accurate. See both results in `models/metrics.json`.
+The fixed-seed evaluation results are approximately **R2 0.567** on random rows, **0.252** when product IDs are held out, **0.392** when product names are held out, and **0.625** on the latest order dates. The previous R2 of 0.974 came from deriving product unit prices from training `Sales`; that target-derived lookup worked for repeated products but was not suitable evidence of cold-start performance, so it has been removed. The current model does not reach R2 0.8 on unseen items. The dataset lacks independent catalog prices and product specifications; better new-product predictions require those real-world features, not more tuning of this split.
 
 ## Run the Prediction API
 
@@ -76,11 +76,18 @@ Open `http://127.0.0.1:8000/docs` for the interactive API documentation.
 
 ```json
 {
-  "product_id": "OFF-PA-10000174",
+  "segment": "Consumer",
+  "region": "Central",
+  "category": "Office Supplies",
   "sub_category": "Paper",
+  "ship_mode": "Standard Class",
+  "product_id": "OFF-PA-10000174",
+  "product_name": "Message Book, Wirebound, Four 5 1/2\" X 4\" Forms/Pg., 200 Dupl. Sets/Book",
   "quantity": 2,
-  "discount": 0.2
+  "discount": 0.2,
+  "order_month": 1,
+  "order_year": 2023
 }
 ```
 
-Use the product ID from the dataset. For unseen product IDs, the model falls back to the training median for the product sub-category, then to the overall training median unit price.
+`order_month` and `order_year` are optional. Product ID/name may be new; unknown values are handled by the encoder, but predictions for products with no training examples or catalog price data will be less reliable.

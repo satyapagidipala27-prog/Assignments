@@ -1,16 +1,51 @@
 {
-  "mae": 13.233549779303596,
-  "rmse": 116.75256560776758,
-  "r2": 0.9738881210363021,
-  "training_rows": 8155,
-  "test_rows": 2039,
-  "known_product_coverage": 0.980872976949485,
-  "validation_method": "Random 80/20 row split; repeated products may be in both sets.",
+  "random_split": {
+    "mae": 147.69012932136565,
+    "rmse": 475.3428152938834,
+    "r2": 0.5671682342764908,
+    "test_rows": 2039,
+    "training_rows": 8155,
+    "validation_method": "Random 80/20 row split; products may appear in both sets."
+  },
   "unseen_product_validation": {
-    "mae": 162.9638295600593,
-    "rmse": 642.2262628941439,
-    "r2": 0.2897680618536753,
-    "known_product_coverage": 0.0,
-    "validation_method": "20% of product IDs held out from training."
-  }
+    "unseen_product_id": {
+      "mae": 174.86786110620062,
+      "rmse": 659.293089688487,
+      "r2": 0.2515184100258743,
+      "test_rows": 2023,
+      "training_rows": 8171,
+      "validation_method": "20% of unique product id values held out."
+    },
+    "unseen_product_name": {
+      "mae": 127.69740861817455,
+      "rmse": 299.18969558409617,
+      "r2": 0.3916610807694558,
+      "test_rows": 1996,
+      "training_rows": 8198,
+      "validation_method": "20% of unique product name values held out."
+    }
+  },
+  "future_orders_validation": {
+    "mae": 142.05206979851135,
+    "rmse": 361.9549629742594,
+    "r2": 0.6252038320939846,
+    "test_rows": 2035,
+    "training_rows": 8159,
+    "validation_method": "Latest 20% of dates held out after 2026-07-18"
+  },
+  "features": [
+    "segment",
+    "region",
+    "category",
+    "sub_category",
+    "ship_mode",
+    "product_id",
+    "product_name",
+    "quantity",
+    "discount",
+    "order_month",
+    "order_year",
+    "quantity_after_discount"
+  ],
+  "leakage_note": "No Sales-derived features are used."
 }
